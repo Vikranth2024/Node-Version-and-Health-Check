@@ -1,0 +1,18 @@
+# render.yaml — Render Blueprint for WeatherDash (FIXED)
+
+services:
+  - type: web
+    name: weatherdash-api
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    # FIX #4: Added healthCheckPath so Render knows the service is alive
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # FIX #2: Explicitly set Node version to match local and CI environments
+      - key: NODE_VERSION
+        value: '20'
